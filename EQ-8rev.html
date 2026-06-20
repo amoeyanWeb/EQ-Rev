@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رک استودیویی دسته‌بندی شده - ۸ باند و ۸ افکت</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      .vertical-slider {
+        writing-mode: vertical-lr;
+        direction: ltr;
+        vertical-align: middle;
+        transform: rotate(180deg);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center p-2 sm:p-6"
+  >
+    <div
+      class="bg-slate-900 p-4 sm:p-8 rounded-2xl shadow-2xl w-full max-w-5xl border border-slate-800"
+    >
+      <h1
+        class="text-xl sm:text-2xl font-bold text-center mb-1 text-emerald-400 font-mono"
+      >
+        رک صوتی ارشد (تفکیک دو گروه افکت)
+      </h1>
+      <p
+        class="text-center text-[10px] sm:text-xs text-amber-500 mb-6 font-medium"
+      >
+        ⚠️ حتماً هندزفری یا هدفون وصل کنید تا صدا سوت نکشد!
+      </p>
+
+      <div
+        class="mb-6 bg-slate-800/40 p-3 sm:p-4 rounded-xl border border-slate-800 flex flex-col sm:flex-row gap-3 items-center justify-center"
+      >
+        <button
+          id="micBtn"
+          class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold py-3 px-8 rounded-xl transition-all text-xs sm:text-sm shadow-md cursor-pointer text-center"
+        >
+          شروع پردازش زنده میکروفون
+        </button>
+        <button
+          id="resetBtn"
+          class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 font-medium py-3 px-6 rounded-xl transition-all text-xs sm:text-sm shadow-md cursor-pointer"
+        >
+          ریست تمام ماژول‌ها (صدا خشک)
+        </button>
+      </div>
+
+      <audio id="forceOutput" autoplay muted playsinline class="hidden"></audio>
+
+      <div
+        class="flex flex-col gap-6 bg-slate-950 p-4 sm:p-6 rounded-xl border border-slate-800/80 mb-6"
+      >
+        <div>
+          <div
+            class="text-[11px] sm:text-xs text-slate-400 font-bold mb-4 border-b border-slate-800 pb-2"
+          >
+            کنسول موازنه فرکانسی (Equalizer):
+          </div>
+          <div class="flex justify-between items-stretch h-56 sm:h-60 gap-1">
+            <div class="flex flex-col items-center justify-between flex-1">
+              <span class="text-[10px] font-bold text-emerald-400">75Hz</span>
+              <input
+                type="range"
+                id="band-75"
+                min="-20"
+                max="20"
+                value="0"
+                step="1"
+                class="vertical-slider h-32 sm:h-36 w-3.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+              />
+              <span
+                id="val-75"
+                class="text-[9px] font-mono text-slate-400 bg-slate-900 px-1 rounded"
+                >0dB</span
+              >
+            </div>
+            <div class="flex flex-col items-center justify-between flex-1">
+              <span class="text-[10px] font-bold text-emerald-400">150Hz</span>
+              <input
+                type="range"
+                id="band-150"
+                min="-20"
+                max="20"
+                value="0"
+                step="1"
+                class="vertical-slider h-32 sm:h-36 w-3.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+              />
+              <span
+                id="val-150"
+                class="text-[9px] font-mono text-slate-400 bg-slate-900 px-1 rounded"
+                >0dB</span
+              >
+            </div>
+            <div class="flex flex-col items-center justify-between flex-1">
+              <span class="text-[10px] font-bold text-emerald-400">300Hz</span>
+              <input
+                type="range"
+                id="band-300"
+                min="-20"
+                max="20"
+                value="0"
+                step="1"
+                class="vertical-slider h-32 sm:h-36 w-3.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+              />
+              <span
+                id="val-300"
+                class="text-[9px] font-mono text-slate-400 bg-slate-900 px-1 rounded"
+                >0dB</span
+              >
+            </div>
+            <div class="flex flex-col items-center justify-between flex-1">
+              <span class="text-[10px] font-bold text-emerald-400">600Hz</span>
+              <input
+                type="range"
+                id="band-600"
+                min="-20"
+                max="20"
+                value="0"
+                step="1"
+                class="vertical-slider h-32 sm:h-36 w-3.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+              />
+              <span
+                id="val-600"
+                class="text-[9px] font-mono text-slate-400 bg-slate-900 px-1 rounded"
+                >0dB</span
+              >
+            </div>
+            <div class="flex flex-col items-center justify-between flex-1">
+              <span class="text-[10px] font-bold text-emerald-400">1.2k</span>
+              <input
+                type="range"
+                id="band-1200"
+                min="-20"
+                max="20"
+                value="0"
+                step="1"
+                class="vertical-slider h-32 sm:h-36 w-3.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+              />
+              <span
+                id="val-1200"
+                class="text-[9px] font-mono text-slate-400 bg-slate-900 px-1 rounded"
+                >0dB</span
+              >
+            </div>
+            <div class="flex flex-col items-center justify-between flex-1">
+              <span class="text-[10px] font-bold text-emerald-400">2.4k</span>
+              <input
+                type="range"
+                id="band-2400"
+                min="-20"
+                max="20"
+                value="0"
+                step="1"
+                class="vertical-slider h-32 sm:h-36 w-3.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+              />
+              <span
+                id="val-2400"
+                class="text-[9px] font-mono text-slate-400 bg-slate-900 px-1 rounded"
+                >0dB</span
+              >
+            </div>
+            <div class="flex flex-col items-center justify-between flex-1">
+              <span class="text-[10px] font-bold text-emerald-400">4.8k</span>
+              <input
+                type="range"
+                id="band-4800"
+                min="-20"
+                max="20"
+                value="0"
+                step="1"
+                class="vertical-slider h-32 sm:h-36 w-3.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+              />
+              <span
+                id="val-4800"
+                class="text-[9px] font-mono text-slate-400 bg-slate-900 px-1 rounded"
+                >0dB</span
+              >
+            </div>
+            <div class="flex flex-col items-center justify-between flex-1">
+              <span class="text-[10px] font-bold text-emerald-400">8kHz</span>
+              <input
+                type="range"
+                id="band-8000"
+                min="-20"
+                max="20"
+                value="0"
+                step="1"
+                class="vertical-slider h-32 sm:h-36 w-3.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+              />
+              <span
+                id="val-8000"
+                class="text-[9px] font-mono text-slate-400 bg-slate-900 px-1 rounded"
+                >0dB</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-6 border-t border-slate-800 pt-4"
+        >
+          <div
+            class="bg-slate-900/20 p-4 rounded-xl border border-slate-800/60"
+          >
+            <div
+              class="text-[11px] sm:text-xs text-sky-400 font-bold mb-3 border-b border-slate-800 pb-2"
+            >
+              ۱. فضاسازی آکوستیک و کلاسیک (Acoustic Spaces)
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <div
+                class="flex flex-col items-center justify-between bg-slate-900/60 py-3 px-1 rounded-xl h-48 border border-slate-800/40"
+              >
+                <label
+                  class="flex flex-col items-center gap-1 cursor-pointer select-none"
+                >
+                  <input
+                    type="checkbox"
+                    id="roomEnable"
+                    class="w-3.5 h-3.5 rounded text-sky-500 accent-sky-500"
+                  />
+                  <span class="text-[10px] font-bold text-slate-300">اتاق</span>
+                </label>
+                <input
+                  type="range"
+                  id="roomMix"
+                  min="0"
+                  max="100"
+                  value="0"
+                  class="vertical-slider h-20 w-3.5 bg-slate-800 rounded-lg accent-sky-500"
+                />
+                <span
+                  id="roomVal"
+                  class="text-[10px] font-mono text-sky-400 bg-slate-950 px-1 rounded"
+                  >0%</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center justify-between bg-slate-900/60 py-3 px-1 rounded-xl h-48 border border-slate-800/40"
+              >
+                <label
+                  class="flex flex-col items-center gap-1 cursor-pointer select-none"
+                >
+                  <input
+                    type="checkbox"
+                    id="hallEnable"
+                    class="w-3.5 h-3.5 rounded text-sky-500 accent-sky-500"
+                  />
+                  <span class="text-[10px] font-bold text-slate-300"
+                    >تالار</span
+                  >
+                </label>
+                <input
+                  type="range"
+                  id="hallMix"
+                  min="0"
+                  max="100"
+                  value="0"
+                  class="vertical-slider h-20 w-3.5 bg-slate-800 rounded-lg accent-sky-500"
+                />
+                <span
+                  id="hallVal"
+                  class="text-[10px] font-mono text-sky-400 bg-slate-950 px-1 rounded"
+                  >0%</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center justify-between bg-slate-900/60 py-3 px-1 rounded-xl h-48 border border-slate-800/40"
+              >
+                <label
+                  class="flex flex-col items-center gap-1 cursor-pointer select-none"
+                >
+                  <input
+                    type="checkbox"
+                    id="slapEnable"
+                    class="w-3.5 h-3.5 rounded text-sky-500 accent-sky-500"
+                  />
+                  <span class="text-[10px] font-bold text-slate-300">اسلپ</span>
+                </label>
+                <input
+                  type="range"
+                  id="slapMix"
+                  min="0"
+                  max="100"
+                  value="0"
+                  class="vertical-slider h-20 w-3.5 bg-slate-800 rounded-lg accent-sky-500"
+                />
+                <span
+                  id="slapVal"
+                  class="text-[10px] font-mono text-sky-400 bg-slate-950 px-1 rounded"
+                  >0%</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center justify-between bg-slate-900/60 py-3 px-1 rounded-xl h-48 border border-slate-800/40"
+              >
+                <label
+                  class="flex flex-col items-center gap-1 cursor-pointer select-none"
+                >
+                  <input
+                    type="checkbox"
+                    id="echoEnable"
+                    class="w-3.5 h-3.5 rounded text-sky-500 accent-sky-500"
+                  />
+                  <span class="text-[10px] font-bold text-slate-300">اکو</span>
+                </label>
+                <input
+                  type="range"
+                  id="echoMix"
+                  min="0"
+                  max="100"
+                  value="0"
+                  class="vertical-slider h-20 w-3.5 bg-slate-800 rounded-lg accent-sky-500"
+                />
+                <span
+                  id="echoVal"
+                  class="text-[10px] font-mono text-sky-400 bg-slate-950 px-1 rounded"
+                  >0%</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-slate-900/20 p-4 rounded-xl border border-slate-800/60"
+          >
+            <div
+              class="text-[11px] sm:text-xs text-purple-400 font-bold mb-3 border-b border-slate-800 pb-2"
+            >
+              ۲. پردازش‌های فانتزی و اتمسفریک (Ambient & Creative)
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <div
+                class="flex flex-col items-center justify-between bg-slate-900/60 py-3 px-1 rounded-xl h-48 border border-slate-800/40"
+              >
+                <label
+                  class="flex flex-col items-center gap-1 cursor-pointer select-none"
+                >
+                  <input
+                    type="checkbox"
+                    id="shimmerEnable"
+                    class="w-3.5 h-3.5 rounded text-purple-500 accent-purple-500"
+                  />
+                  <span class="text-[10px] font-bold text-slate-300">شیمر</span>
+                </label>
+                <input
+                  type="range"
+                  id="shimmerMix"
+                  min="0"
+                  max="100"
+                  value="0"
+                  class="vertical-slider h-20 w-3.5 bg-slate-800 rounded-lg accent-purple-500"
+                />
+                <span
+                  id="shimmerVal"
+                  class="text-[10px] font-mono text-purple-400 bg-slate-950 px-1 rounded"
+                  >0%</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center justify-between bg-slate-900/60 py-3 px-1 rounded-xl h-48 border border-slate-800/40"
+              >
+                <label
+                  class="flex flex-col items-center gap-1 cursor-pointer select-none"
+                >
+                  <input
+                    type="checkbox"
+                    id="cloudEnable"
+                    class="w-3.5 h-3.5 rounded text-purple-500 accent-purple-500"
+                  />
+                  <span class="text-[10px] font-bold text-slate-300"
+                    >کلاود</span
+                  >
+                </label>
+                <input
+                  type="range"
+                  id="cloudMix"
+                  min="0"
+                  max="100"
+                  value="0"
+                  class="vertical-slider h-20 w-3.5 bg-slate-800 rounded-lg accent-purple-500"
+                />
+                <span
+                  id="cloudVal"
+                  class="text-[10px] font-mono text-purple-400 bg-slate-950 px-1 rounded"
+                  >0%</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center justify-between bg-slate-900/60 py-3 px-1 rounded-xl h-48 border border-slate-800/40"
+              >
+                <label
+                  class="flex flex-col items-center gap-1 cursor-pointer select-none"
+                >
+                  <input
+                    type="checkbox"
+                    id="springEnable"
+                    class="w-3.5 h-3.5 rounded text-purple-500 accent-purple-500"
+                  />
+                  <span class="text-[10px] font-bold text-slate-300">فنری</span>
+                </label>
+                <input
+                  type="range"
+                  id="springMix"
+                  min="0"
+                  max="100"
+                  value="0"
+                  class="vertical-slider h-20 w-3.5 bg-slate-800 rounded-lg accent-purple-500"
+                />
+                <span
+                  id="springVal"
+                  class="text-[10px] font-mono text-purple-400 bg-slate-950 px-1 rounded"
+                  >0%</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center justify-between bg-slate-900/60 py-3 px-1 rounded-xl h-48 border border-slate-800/40"
+              >
+                <label
+                  class="flex flex-col items-center gap-1 cursor-pointer select-none"
+                >
+                  <input
+                    type="checkbox"
+                    id="lofiEnable"
+                    class="w-3.5 h-3.5 rounded text-purple-500 accent-purple-500"
+                  />
+                  <span class="text-[10px] font-bold text-slate-300">لوفی</span>
+                </label>
+                <input
+                  type="range"
+                  id="lofiMix"
+                  min="0"
+                  max="100"
+                  value="0"
+                  class="vertical-slider h-20 w-3.5 bg-slate-800 rounded-lg accent-purple-500"
+                />
+                <span
+                  id="lofiVal"
+                  class="text-[10px] font-mono text-purple-400 bg-slate-950 px-1 rounded"
+                  >0%</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const micBtn = document.getElementById("micBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const forceOutput = document.getElementById("forceOutput");
+      const frequencies = [75, 150, 300, 600, 1200, 2400, 4800, 8000];
+
+      let audioCtx = null,
+        streamSource = null,
+        localStream = null;
+      let filters = {},
+        isProcessing = false,
+        dryGain = null;
+
+      let roomConv = null,
+        roomGain = null;
+      let hallConv = null,
+        hallGain = null;
+      let slapDelay = null,
+        slapFB = null,
+        slapGain = null;
+      let longDelay = null,
+        longFB = null,
+        longGain = null;
+      let shimNode = null,
+        shimPeak = null,
+        shimGain = null;
+      let cloudConv = null,
+        cloudGain = null;
+      let springConv = null,
+        springGain = null;
+      let lofiFilt = null,
+        lofiDist = null,
+        lofiGain = null,
+        lofiMod = null,
+        lofiModGain = null,
+        lofiDel = null;
+
+      function createImpulse(context, duration, decay, isSpring = false) {
+        const rate = context.sampleRate;
+        const length = rate * duration;
+        const buffer = context.createBuffer(2, length, rate);
+        for (let c = 0; c < 2; c++) {
+          const data = buffer.getChannelData(c);
+          for (let i = 0; i < length; i++) {
+            const t = i / rate;
+            if (isSpring) {
+              const res =
+                Math.sin(2 * Math.PI * 140 * t) *
+                Math.sin(2 * Math.PI * 380 * t);
+              data[i] =
+                (Math.random() * 1.4 - 0.7) * Math.pow(1 - i / length, 4.0) +
+                res * Math.pow(1 - i / length, 2.5) * 0.22;
+            } else {
+              data[i] =
+                (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+            }
+          }
+        }
+        return buffer;
+      }
+
+      function makeDistCurve(amount = 35) {
+        const curve = new Float32Array(44100);
+        const deg = Math.PI / 180;
+        for (let i = 0; i < 44100; ++i) {
+          const x = (i * 2) / 44100 - 1;
+          curve[i] =
+            ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+        }
+        return curve;
+      }
+
+      async function startMicEngine() {
+        try {
+          if (!audioCtx)
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") await audioCtx.resume();
+
+          localStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false,
+            },
+          });
+
+          forceOutput.srcObject = localStream;
+          streamSource = audioCtx.createMediaStreamSource(localStream);
+          dryGain = audioCtx.createGain();
+
+          roomConv = audioCtx.createConvolver();
+          roomConv.buffer = createImpulse(audioCtx, 0.8, 3.8);
+          roomGain = audioCtx.createGain();
+
+          hallConv = audioCtx.createConvolver();
+          hallConv.buffer = createImpulse(audioCtx, 3.0, 2.2);
+          hallGain = audioCtx.createGain();
+
+          slapDelay = audioCtx.createDelay();
+          slapDelay.delayTime.value = 0.095;
+          slapFB = audioCtx.createGain();
+          slapFB.gain.value = 0.15;
+          slapGain = audioCtx.createGain();
+          slapDelay.connect(slapFB);
+          slapFB.connect(slapDelay);
+
+          longDelay = audioCtx.createDelay();
+          longDelay.delayTime.value = 0.42;
+          longFB = audioCtx.createGain();
+          longFB.gain.value = 0.45;
+          longGain = audioCtx.createGain();
+          longDelay.connect(longFB);
+          longFB.connect(longDelay);
+
+          shimNode = audioCtx.createBiquadFilter();
+          shimNode.type = "highpass";
+          shimNode.frequency.value = 4600;
+          shimPeak = audioCtx.createBiquadFilter();
+          shimPeak.type = "peaking";
+          shimPeak.frequency.value = 7600;
+          shimPeak.gain.value = 16;
+          shimGain = audioCtx.createGain();
+
+          cloudConv = audioCtx.createConvolver();
+          cloudConv.buffer = createImpulse(audioCtx, 7.0, 1.4);
+          cloudGain = audioCtx.createGain();
+
+          springConv = audioCtx.createConvolver();
+          springConv.buffer = createImpulse(audioCtx, 2.2, 0, true);
+          springGain = audioCtx.createGain();
+
+          lofiFilt = audioCtx.createBiquadFilter();
+          lofiFilt.type = "bandpass";
+          lofiFilt.frequency.value = 1550;
+          lofiDist = audioCtx.createWaveShaper();
+          lofiDist.curve = makeDistCurve(40);
+          lofiGain = audioCtx.createGain();
+          lofiDel = audioCtx.createDelay();
+          lofiDel.delayTime.value = 0.005;
+          lofiMod = audioCtx.createOscillator();
+          lofiMod.frequency.value = 3.6;
+          lofiModGain = audioCtx.createGain();
+          lofiModGain.gain.value = 0.002;
+          lofiMod.connect(lofiModGain);
+          lofiModGain.connect(lofiDel.delayTime);
+          lofiMod.start();
+
+          let lastNode = streamSource;
+          frequencies.forEach((freq, index) => {
+            const filter = audioCtx.createBiquadFilter();
+            if (index === 0) filter.type = "lowshelf";
+            else if (index === frequencies.length - 1)
+              filter.type = "highshelf";
+            else {
+              filter.type = "peaking";
+              filter.Q.value = 1.2;
+            }
+            filter.frequency.value = freq;
+            filter.gain.value = parseFloat(
+              document.getElementById(`band-${freq}`).value,
+            );
+            lastNode.connect(filter);
+            lastNode = filter;
+            filters[freq] = filter;
+          });
+
+          lastNode.connect(dryGain);
+          lastNode.connect(roomConv);
+          roomConv.connect(roomGain);
+          lastNode.connect(hallConv);
+          hallConv.connect(hallGain);
+          lastNode.connect(slapDelay);
+          slapDelay.connect(slapGain);
+          lastNode.connect(longDelay);
+          longDelay.connect(longGain);
+
+          lastNode.connect(shimNode);
+          shimNode.connect(shimPeak);
+          shimPeak.connect(shimGain);
+          lastNode.connect(cloudConv);
+          cloudConv.connect(cloudGain);
+          lastNode.connect(springConv);
+          springConv.connect(springGain);
+          lastNode.connect(lofiDel);
+          lofiDel.connect(lofiFilt);
+          lofiFilt.connect(lofiDist);
+          lofiDist.connect(lofiGain);
+
+          const dest = audioCtx.destination;
+          dryGain.connect(dest);
+          roomGain.connect(dest);
+          hallGain.connect(dest);
+          slapGain.connect(dest);
+          longGain.connect(dest);
+          shimGain.connect(dest);
+          cloudGain.connect(dest);
+          springGain.connect(dest);
+          lofiGain.connect(dest);
+
+          updateGains();
+          isProcessing = true;
+          micBtn.textContent = "قطع ماژول زنده استودیو";
+          micBtn.className =
+            "w-full sm:w-auto bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-8 rounded-xl transition-all text-xs sm:text-sm shadow-md cursor-pointer text-center";
+        } catch (err) {
+          alert(
+            "خطا در فعال‌سازی؛ اتصال وب‌سایت باید روی پروتکل امن HTTPS باشد.",
+          );
+          console.error(err);
+        }
+      }
+
+      function updateGains() {
+        if (!isProcessing) return;
+
+        const effects = [
+          {
+            en: "roomEnable",
+            mix: "roomMix",
+            gain: roomGain,
+            valId: "roomVal",
+            mult: 1.4,
+          },
+          {
+            en: "hallEnable",
+            mix: "hallMix",
+            gain: hallGain,
+            valId: "hallVal",
+            mult: 1.2,
+          },
+          {
+            en: "slapEnable",
+            mix: "slapMix",
+            gain: slapGain,
+            valId: "slapVal",
+            mult: 1.3,
+          },
+          {
+            en: "echoEnable",
+            mix: "echoMix",
+            gain: longGain,
+            valId: "echoVal",
+            mult: 1.2,
+          },
+          {
+            en: "shimmerEnable",
+            mix: "shimmerMix",
+            gain: shimGain,
+            valId: "shimmerVal",
+            mult: 2.2,
+          },
+          {
+            en: "cloudEnable",
+            mix: "cloudMix",
+            gain: cloudGain,
+            valId: "cloudVal",
+            mult: 1.5,
+          },
+          {
+            en: "springEnable",
+            mix: "springMix",
+            gain: springGain,
+            valId: "springVal",
+            mult: 1.5,
+          },
+          {
+            en: "lofiEnable",
+            mix: "lofiMix",
+            gain: lofiGain,
+            valId: "lofiVal",
+            mult: 1.3,
+          },
+        ];
+
+        let activeWetSum = 0;
+        effects.forEach((eff) => {
+          const isEnabled = document.getElementById(eff.en).checked;
+          const mixVal = parseFloat(document.getElementById(eff.mix).value);
+          document.getElementById(eff.valId).textContent = `${mixVal}%`;
+
+          if (isEnabled) {
+            eff.gain.value = (mixVal / 100) * eff.mult;
+            activeWetSum += mixVal / 100;
+          } else {
+            eff.gain.value = 0;
+          }
+        });
+
+        dryGain.gain.value = Math.max(0.3, 1.0 - activeWetSum * 0.25);
+      }
+
+      function stopMicEngine() {
+        if (localStream) localStream.getTracks().forEach((t) => t.stop());
+        forceOutput.srcObject = null;
+        if (lofiMod)
+          try {
+            lofiMod.stop();
+          } catch (e) {}
+        if (audioCtx) audioCtx.close().then(() => (audioCtx = null));
+        filters = {};
+        isProcessing = false;
+        micBtn.textContent = "شروع پردازش زنده میکروفون";
+        micBtn.className =
+          "w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold py-3 px-8 rounded-xl transition-all text-xs sm:text-sm shadow-md cursor-pointer text-center";
+      }
+
+      frequencies.forEach((freq) => {
+        document
+          .getElementById(`band-${freq}`)
+          .addEventListener("input", () => {
+            const slider = document.getElementById(`band-${freq}`);
+            const val = slider.value;
+            document.getElementById(`val-${freq}`).textContent =
+              `${val > 0 ? "+" : ""}${val}dB`;
+            if (filters[freq]) filters[freq].gain.value = parseFloat(val);
+          });
+      });
+
+      const inputs = [
+        "roomMix",
+        "roomEnable",
+        "hallMix",
+        "hallEnable",
+        "slapMix",
+        "slapEnable",
+        "echoMix",
+        "echoEnable",
+        "shimmerMix",
+        "shimmerEnable",
+        "cloudMix",
+        "cloudEnable",
+        "springMix",
+        "springEnable",
+        "lofiMix",
+        "lofiEnable",
+      ];
+      inputs.forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateGains);
+        document.getElementById(id).addEventListener("change", updateGains);
+      });
+
+      resetBtn.addEventListener("click", function () {
+        frequencies.forEach((freq) => {
+          const slider = document.getElementById(`band-${freq}`);
+          if (slider) {
+            slider.value = 0;
+            document.getElementById(`val-${freq}`).textContent = "0dB";
+            if (filters[freq]) filters[freq].gain.value = 0;
+          }
+        });
+        const mixIds = [
+          "roomMix",
+          "hallMix",
+          "slapMix",
+          "echoMix",
+          "shimmerMix",
+          "cloudMix",
+          "springMix",
+          "lofiMix",
+        ];
+        const enIds = [
+          "roomEnable",
+          "hallEnable",
+          "slapEnable",
+          "echoEnable",
+          "shimmerEnable",
+          "cloudEnable",
+          "springEnable",
+          "lofiEnable",
+        ];
+        mixIds.forEach((id) => (document.getElementById(id).value = 0));
+        enIds.forEach((id) => (document.getElementById(id).checked = false));
+        updateGains();
+      });
+
+      micBtn.addEventListener("click", function () {
+        if (!isProcessing) startMicEngine();
+        else stopMicEngine();
+      });
+    </script>
+  </body>
+</html>
